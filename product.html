@@ -1993,6 +1993,39 @@
         font-size: 32px;
         cursor: pointer;
       }
+      .mobile-cart-btn {
+        background: linear-gradient(135deg, var(--cyan), var(--teal));
+        color: var(--deep);
+        border: none;
+        padding: 14px 36px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        box-shadow: 0 0 30px rgba(0, 212, 232, 0.3);
+        margin-top: 8px;
+      }
+      .mobile-cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 50px rgba(0, 212, 232, 0.5);
+      }
+      .mobile-cart-count {
+        background: var(--deep);
+        color: var(--cyan);
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
       /* scroll reveal */
       .reveal {
@@ -2093,6 +2126,9 @@
       <a href="#plants" onclick="toggleMobileMenu()">Plants</a>
       <a href="#equipment" onclick="toggleMobileMenu()">Equipment</a>
       <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+      <button class="mobile-cart-btn" onclick="toggleMobileMenu(); toggleCart()">
+        🛒 Cart <span class="mobile-cart-count" id="mobileCartCount">0</span>
+      </button>
     </div>
 
     <!-- NAVBAR -->
@@ -2766,6 +2802,8 @@
         const totalQty = cart.reduce((a, b) => a + b.qty, 0);
         badge.textContent = totalQty;
         badge.style.background = totalQty > 0 ? "var(--cyan)" : "";
+        const mobileBadge = document.getElementById('mobileCartCount');
+        if (mobileBadge) mobileBadge.textContent = totalQty;
 
         // Enable/disable checkout button
         if (totalQty > 0) {
